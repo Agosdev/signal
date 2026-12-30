@@ -1,0 +1,26 @@
+node_modules
+.next
+out
+test-results
+next-env.d.ts
+*.tsbuildinfo
+.cache
+
+# Local configuration, credentials and diagnostics
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.tmp
+*.swp
+.DS_Store
+.vercel/
+playwright-report/
+blob-report/
+coverage/
+__pycache__/
+*.pyc
