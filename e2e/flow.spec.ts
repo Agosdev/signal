@@ -23,10 +23,14 @@ test("from signal to saved recommendation", async ({ page }, info) => {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
+    // Measure the settled view after the native dialog and controls finish moving.
+    await page.evaluate(async () => {
+      await Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    });
     const violations = await page.evaluate(async () =>
       (await window.axe.run()).violations.map((v) => [
         v.id,
-        v.nodes.map((n) => n.target),
+        v.nodes.map((n) => [n.target, n.failureSummary]),
       ]),
     );
     expect.soft(violations, name).toEqual([]);

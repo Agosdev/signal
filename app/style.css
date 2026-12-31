@@ -434,7 +434,6 @@ dialog::backdrop {
 @keyframes slide {
   from {
     transform: translateX(40px);
-    opacity: 0.5;
   }
 }
 body:has(dialog[open]) {
